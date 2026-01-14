@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        
+        <div class="sidebar">
+            <div class="logo-area">
+                <h2>vCore<span>Support</span></h2>
+            </div>
+            
+            <div class="nav-item active" id="nav-create" onclick="switchPage('create')">
+                <i class="fa-solid fa-pen-to-square"></i> Create Ticket
+            </div>
+            
+            <div class="nav-item" id="nav-admin" style="display:none;" onclick="switchPage('admin')">
+                <i class="fa-solid fa-shield-halved"></i> Dashboard
+            </div>
+
+            <div class="nav-item logout-btn" id="close-btn">
+                <i class="fa-solid fa-xmark"></i> Close
+            </div>
+        </div>
+
+        <div class="main-content">
+            
+            <div id="page-create">
+                <div class="welcome-text">
+                    <h1 class="header-title">How can we help? 👋</h1>
+                    <p class="header-subtitle">Please describe your issue in detail. Our team will handle it shortly.</p>
+                </div>
+
+                <div class="form-container">
+                    <label>Subject</label>
+                    <input type="text" id="ticket-title" placeholder="e.g. RDM at Legion Square">
+                    
+                    <label>Description</label>
+                    <textarea id="ticket-reason" placeholder="Explain what happened..."></textarea>
+                    
+                    <button class="btn-primary" id="submit-ticket">
+                        <span>Submit Ticket</span> <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="page-admin" style="display:none;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h1 class="header-title">Admin Dashboard</h1>
+                    <button class="btn-refresh" id="refresh-admin"><i class="fa-solid fa-rotate"></i></button>
+                </div>
+                <p class="header-subtitle" id="admin-subtitle">Loading data...</p>
+                
+                <div class="ticket-grid" id="ticket-list"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>
